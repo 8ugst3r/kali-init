@@ -14,6 +14,8 @@ EOF
 
 # SYSTEM
 
+sudo apt install git curl vim tmux
+
 ## git setup
 ssh-keygen -t ed25519 -C "8ugst3.r@gmail.com"
 eval "$(ssh-agent -s)"
@@ -23,11 +25,12 @@ git config --global user.name "8ugst3r"
 git config --global user.email "8ugst3.r@gmail.com"
 cat ~/.ssh/id_ed25519.pub
 
-read -p "Set key on your github.com and continue with Enter..."
+printf "Press Enter to continue... "
+read dummy
 
 ## setup notes and automatic pull
 mkdir -p ~/git
-git clone git@github.com:8ugst3r/notes.git ~/git/notes
+git clone git@github.com:8ugst3r/md_notes.git ~/git/md_notes
 
 ### prepare file for logs
 sudo touch /var/log/note-update.log
@@ -61,9 +64,6 @@ EOF
 
 # APPS
 
-## others
-sudo apt install vim zim tmux curl
-
 ## kitty
 sudo apt install kitty
 sudo update-alternatives --install /usr/bin/x-terminal-emulator x-terminal-emulator /usr/bin/kitty 50
@@ -92,5 +92,3 @@ sudo gdebi discord.deb
 
 ## vs code
 sudo apt update && sudo apt install -y wget gpg && wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor | sudo tee /usr/share/keyrings/packages.microsoft.gpg > /dev/null && echo "deb [arch=amd64 signed-by=/usr/share/keyrings/packages.microsoft.gpg] https://packages.microsoft.com/repos/code stable main" | sudo tee /etc/apt/sources.list.d/vscode.list && sudo apt update && sudo apt install -y code
-
-
